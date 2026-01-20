@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Payslip</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <h2>VETRI IT SYSTEMS</h2>
+    <span>-Employee Payslip-</span>
+  </div>
+  <div class="actions">
+    <span class="link">Generate Payslip</span>
+    <button class="logout">Logout</button>
+  </div>
+</header>
+
+<main class="page">
+
+  <h1 class="title">EMPLOYEE PAYSLIP GENERATOR</h1>
+
+  <section class="card" id="payslip">
+
+   <div class="company-row">
+
+  <div class="company-info">
+    <div class="company-header">
+      <img src="images/VIS LOGO.png" alt="VETRI IT SYSTEMS Logo" class="company-logo">
+      <h3>VETRI IT SYSTEMS PVT LTD.,</h3>
+    </div>
+
+    <p>Shanthi complex, Second floor,</p>
+    <p>Surandai, Tenkasi - 627 859</p>
+    <p>India</p>
+  </div>
+
+  <div class="month-box">
+  <span>Payslip for the Month</span>
+  <input type="month" id="payMonth">
+</div>
+
+
+</div>
+
+    <hr>
+<!-- Employee Summary -->
+<h4 class="section-title">Employee Pay Summary<span>*</span></h4>
+
+<div class="summary-grid">
+
+  <div class="field">
+    <label for="empName">Employee Name</label>
+    <input id="empName" type="text" placeholder="Enter your name">
+  </div>
+
+  <div class="field">
+    <label for="paidDays">Paid Days</label>
+    <input id="paidDays" type="number" placeholder="0">
+  </div>
+
+  <div class="field">
+    <label for="empId">Employee ID</label>
+    <input id="empId" type="text" placeholder="XXXXXXXXXXXXXXX">
+  </div>
+
+  <div class="field">
+    <label for="lopDays">Loss of Pay Days</label>
+    <input id="lopDays" type="number" placeholder="0">
+  </div>
+
+  <div class="field">
+    <label for="payPeriod">Pay Period</label>
+    <input id="payPeriod" type="text" placeholder="DD/MM/YYYY - DD/MM/YYYY">
+  </div>
+
+  <div class="field">
+    <label for="paymentDate">Payment Date</label>
+    <input id="paymentDate" type="text" placeholder="DD/MM/YYYY">
+  </div>
+
+</div>
+
+<hr>
+
+
+    <!-- Income -->
+    <h4 class="section-title">Income Details<span>*</span></h4>
+
+    <div class="income-row">
+      <!-- Earnings -->
+      <div class="income-card">
+        <div class="income-header">
+          <span>Earnings</span>
+          <span>Amount</span>
+        </div>
+
+        <div class="income-body">
+          <div class="row">
+            <span>Basic</span>
+            <input class="earning" type="number" value="15000">
+          </div>
+          <div class="row">
+            <span>Incentive</span>
+            <input class="earning" type="number" value="1000">
+          </div>
+        </div>
+
+        <div class="income-footer">
+          <span>Gross Earnings</span>
+          <span>₹ <strong id="gross">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Deduction -->
+      <div class="income-card">
+        <div class="income-header">
+          <span>Deduction</span>
+          <span>Amount</span>
+        </div>
+
+        <div class="income-body">
+          <div class="row">
+            <span>Income Tax</span>
+            <input class="deduction" type="number" value="500">
+          </div>
+        </div>
+
+        <div class="income-footer">
+          <span>Total Deduction</span>
+          <span>₹ <strong id="deduction">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Net Pay -->
+    <div class="net-pay">
+      <div>
+        <h2>TOTAL NET PAYABLE</h2>
+        <p>Gross Earnings - Total Deduction</p>
+      </div>
+      <div class="net-amount">₹ <span id="netPay">0</span></div>
+    </div>
+
+    <p class="words" id="words"></p>
+
+   <button type="button" class="generate"   onclick="generatePayslip()">Generate Payslip</button>
+
+
+
+
+
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Employee Payslip Preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="preview.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="left">
+    <h2>VETRI IT SYSTEMS</h2>
+    <span>-Employee Payslip-</span>
+  </div>
+
+  <!-- <div class="center">
+    <span class="close" onclick="goBack()">✕</span>
+  </div> -->
+
+  <div class="right">
+    <span class="link">Generate Payslip</span>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<!-- PAGE -->
+<main class="page">
+  <h1>EMPLOYEE PAYSLIP</h1>
+
+  <!-- ACTION BUTTONS -->
+  <div class="actions">
+    <button class="print" onclick="window.print()">🖨 Print</button>
+    <button class="download" onclick="downloadPDF()">⬇ Download</button>
+  </div>
+
+  <!-- PAYSLIP CARD -->
+  <section class="card" id="payslip">
+
+    <!-- TOP -->
+    <div class="top">
+      <div class="company">
+        <img src="images/VIS LOGO.png" alt="Logo" />
+        <h3>VETRI IT SYSTEMS PVT LTD.,</h3>
+        <p>Shanthi complex, Second floor,</p>
+        <p>Surandai, Tenkasi - 627 859</p>
+        <p>India</p>
+      </div>
+
+      <div class="statement">
+        <h4>Employee Statement</h4>
+        <p><b>Employee Name</b> : <span id="empName"></span></p>
+        <p><b>Employee ID</b> : <span id="empId"></span></p>
+        <p><b>Pay Period</b> : <span id="payPeriod"></span></p>
+        <p><b>Paid Days</b> : <span id="paidDays"></span></p>
+        <p><b>Loss of Pay Days</b> : <span id="lopDays"></span></p>
+        <p><b>Payment Date</b> : <span id="paymentDate"></span></p>
+      </div>
+    </div>
+
+    <!-- TABLES -->
+    <div class="tables">
+
+      <div class="table-card">
+        <div class="thead">
+          <span>Earnings</span>
+          <span>Amount</span>
+        </div>
+        <div class="tbody" id="earningsList"></div>
+        <div class="tfoot">
+          <span>Gross Earnings</span>
+          <span>₹ <span id="gross"></span></span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="thead">
+          <span>Deduction</span>
+          <span>Amount</span>
+        </div>
+        <div class="tbody" id="deductionList"></div>
+        <div class="tfoot">
+          <span>Total Deduction</span>
+          <span>₹ <span id="deduction"></span></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NET PAY -->
+    <div class="net">
+      <div>
+        <h2>TOTAL NET PAYABLE</h2>
+        <p>Gross Earnings - Total Deduction</p>
+      </div>
+      <div class="net-amount">₹ <span id="netPay"></span></div>
+    </div>
+
+    <p class="words" id="words"></p>
+
+    <hr>
+
+    <!-- SIGNATURE -->
+    <div class="sign">
+      <div>
+        <div class="line"></div>
+        <b id="empSign"></b>
+        <p>Employee, VETRI IT SYSTEMS PVT LTD.,</p>
+      </div>
+
+      <div>
+        <div class="line"></div>
+        <b>AUTHORISED NAME</b>
+        <p>Managing Director, VETRI IT SYSTEMS PVT LTD.,</p>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>
